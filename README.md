@@ -48,9 +48,16 @@ python3 tools/refresh_fingerprints.py \
 ## Build
 
 ```
-./gradlew buildAndroid
-# -> patches/build/libs/patches-1.0.0.mpp
+./gradlew clean buildAndroid
+# -> patches/build/libs/patches-1.0.1.mpp
 ```
+
+Always run `clean` first: an incremental `buildAndroid` can skip D8 and produce an `.mpp` without
+`classes.dex`, which Morphe Manager refuses with "no patches Morphe can load". Check with
+`unzip -l patches/build/libs/patches-*.mpp | grep classes.dex`.
+
+When releasing, bump `version` in `gradle.properties`, update `patches-bundle.json` (`version`,
+`created_at`, `download_url`) and attach the new `.mpp` to a matching GitHub release.
 
 ## License
 
